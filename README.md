@@ -7,7 +7,7 @@ Refrigerated food deliveries must remain at or below **5.0°C** to prevent spoil
 
 ## Project Roadmap & Progress
 - [x] **Day 1 — Data Profiling & Core Python Validation:** Audited raw logs for schema anomalies and built Python validation logic (`for` loops, `if/else` filters, Pandas deduplication) to isolate invalid cargo values and missing IDs.
-- [ ] **Day 2 — Data Standardization:** Convert Fahrenheit (`°F`) readings to Celsius (`°C`), flag temperature breaches (`> 5.0°C`), and calculate delivery durations.
+- [x] **Day 2 — Data Standardization:** Convert Fahrenheit (`°F`) readings to Celsius (`°C`), flag temperature breaches (`> 5.0°C`), and calculate delivery durations.
 - [ ] **Day 3 — SQL Data Warehouse:** Design a Star Schema (`fact_deliveries`, `dim_trucks`, `dim_suburbs`) and load clean records into SQLite/PostgreSQL.
 - [ ] **Day 4 — Business Analytics & Live Weather API:** Query spoilage costs per suburb using SQL CTEs/Window Functions and join live Sydney temperature data.
 
