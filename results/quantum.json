@@ -1,0 +1,37 @@
+{
+  "chosen_trucks": [
+    "TRK-03",
+    "TRK-05",
+    "TRK-07"
+  ],
+  "cargo_at_risk_covered_aud": 155736,
+  "share_of_all_cargo_at_risk_pct": 71.3,
+  "choices_possible": 256,
+  "random_guess_chance_of_best_pct": 0.39,
+  "qaoa": [
+    {
+      "layers": 1,
+      "chance_of_best_pct": 0.4,
+      "chance_of_valid_choice_pct": 41.2,
+      "best_is_most_likely": false
+    },
+    {
+      "layers": 2,
+      "chance_of_best_pct": 4.9,
+      "chance_of_valid_choice_pct": 60.6,
+      "best_is_most_likely": false
+    },
+    {
+      "layers": 3,
+      "chance_of_best_pct": 1.5,
+      "chance_of_valid_choice_pct": 69.7,
+      "best_is_most_likely": true
+    },
+    {
+      "layers": 4,
+      "chance_of_best_pct": 17.6,
+      "chance_of_valid_choice_pct": 68.3,
+      "best_is_most_likely": true
+    }
+  ]
+}
