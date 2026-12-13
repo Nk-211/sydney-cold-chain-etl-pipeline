@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sydney cold-chain pipeline | Nithish Kannan</title><style>
+:root{--bg:#fff;--card:#f6f7f9;--ink:#14171c;--mute:#5a6270;--line:#e3e6ea;--a:#2a78d6;--b:#eb6834}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--card:#222325;--ink:#f1f2f4;--mute:#a7adb8;--line:#34363a;--a:#3987e5;--b:#d95926}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 60px}h1{font-size:2rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.2rem;margin:40px 0 8px}
+p{max-width:68ch}.mute{color:var(--mute)}a{color:var(--a)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tile{background:var(--card);border-radius:10px;padding:16px}.big{font-size:2rem;font-weight:650}
+.row{display:grid;grid-template-columns:70px 1fr 80px;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}.row>span:last-child{text-align:right}
+.track{display:block;height:16px}.bar{display:block;height:100%;background:var(--a);border-radius:0 4px 4px 0}.bar.pick{background:var(--b)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+</style></head><body><main>
+<h1>Sydney cold-chain pipeline</h1>
+<p><strong>Which refrigerated trucks should be fixed first?</strong> Scanner logs are cleaned, loaded into a star-schema warehouse and queried with SQL.</p>
+<p class="mute">All delivery data here is simulated. Two trucks were given weak cooling on purpose, to check that the pipeline finds them.</p>
+<div class="tiles">
+<div class="tile"><div>Clean deliveries</div><div class="big">588</div></div>
+<div class="tile"><div>Temperature breaches</div><div class="big">41</div><div class="mute">7.0% above 5.0&deg;C</div></div>
+<div class="tile"><div>Cargo at risk</div><div class="big">$218,496</div><div class="mute">over 30 simulated days</div></div></div>
+<h2>Cargo at risk by truck</h2>
+<p class="mute"><span class="key" style="background:var(--b)"></span>The 3 trucks to fix first &nbsp; <span class="key" style="background:var(--a)"></span>Other trucks</p>
+<div class="row" title="TRK-07: 13 breaches in 77 deliveries"><span>TRK-07</span><span class="track"><span class="bar pick" style="width:100.0%"></span></span><span>$70,140</span></div><div class="row" title="TRK-03: 14 breaches in 68 deliveries"><span>TRK-03</span><span class="track"><span class="bar pick" style="width:88.5%"></span></span><span>$62,048</span></div><div class="row" title="TRK-05: 4 breaches in 81 deliveries"><span>TRK-05</span><span class="track"><span class="bar pick" style="width:33.6%"></span></span><span>$23,548</span></div><div class="row" title="TRK-08: 4 breaches in 80 deliveries"><span>TRK-08</span><span class="track"><span class="bar" style="width:32.9%"></span></span><span>$23,053</span></div><div class="row" title="TRK-02: 3 breaches in 87 deliveries"><span>TRK-02</span><span class="track"><span class="bar" style="width:26.3%"></span></span><span>$18,461</span></div><div class="row" title="TRK-04: 2 breaches in 57 deliveries"><span>TRK-04</span><span class="track"><span class="bar" style="width:18.4%"></span></span><span>$12,890</span></div><div class="row" title="TRK-01: 1 breaches in 66 deliveries"><span>TRK-01</span><span class="track"><span class="bar" style="width:11.9%"></span></span><span>$8,357</span></div><div class="row" title="TRK-06: 0 breaches in 72 deliveries"><span>TRK-06</span><span class="track"><span class="bar" style="width:0.0%"></span></span><span>$0</span></div>
+<p>The 3 chosen trucks carry 71.3% of all cargo at risk.</p>
+<h2>By suburb</h2>
+<div class="scroll"><table><thead><tr><th>Suburb</th><th>Deliveries</th><th>Breaches</th><th>Breach rate</th><th>Average trip</th></tr></thead><tbody><tr><td>Liverpool</td><td>139</td><td>15</td><td>10.8%</td><td>78 min</td></tr><tr><td>Parramatta</td><td>95</td><td>6</td><td>6.3%</td><td>52 min</td></tr><tr><td>Pendle Hill</td><td>113</td><td>7</td><td>6.2%</td><td>57 min</td></tr><tr><td>Penrith</td><td>125</td><td>7</td><td>5.6%</td><td>102 min</td></tr><tr><td>Blacktown</td><td>116</td><td>6</td><td>5.2%</td><td>70 min</td></tr></tbody></table></div>
+<h2>Quantum experiment</h2>
+<p>The same choice was written as a QUBO and solved with QAOA on a simulator. A random guess finds the best set of trucks 0.39% of the time.</p>
+<div class="scroll"><table><thead><tr><th>Circuit layers</th><th>Chance of the best set</th><th>Chance of picking exactly 3</th><th>Best set is the likeliest</th></tr></thead><tbody><tr><td>1</td><td>0.4%</td><td>41.2%</td><td>No</td></tr><tr><td>2</td><td>4.9%</td><td>60.6%</td><td>No</td></tr><tr><td>3</td><td>1.5%</td><td>69.7%</td><td>Yes</td></tr><tr><td>4</td><td>17.6%</td><td>68.3%</td><td>Yes</td></tr></tbody></table></div>
+<p><strong>Honest conclusion:</strong> sorting the trucks by cargo at risk solves this instantly and exactly. The quantum method is a learning experiment here, not an improvement.</p>
+<h2>Limits</h2>
+<p class="mute">Simulated data, one month, and an assumption that fixing a truck would have saved all the cargo it put at risk. The published run does not include live weather.</p>
+<p><a href="https://github.com/Nk-211/sydney-cold-chain-etl-pipeline">Code on GitHub</a></p>
+<p class="mute">By Nithish Kannan. <a href="https://nk-211.github.io">Portfolio</a></p>
+</main></body></html>
